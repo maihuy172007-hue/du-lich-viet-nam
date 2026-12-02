@@ -16,6 +16,7 @@ import { fetchDestinations } from "@/lib/travelService";
 import { Destination, RegionId } from "@/types/travel";
 import DestinationModal from "@/components/DestinationModal";
 import AmbientSoundPlayer from "@/components/AmbientSoundPlayer";
+import TravelAgenciesSection from "@/components/TravelAgenciesSection";
 
 const REGION_BADGE: Record<RegionId, { label: string; cls: string }> = {
   bac: { label: "Miền Bắc", cls: "bg-teal-800/90 text-white" },
@@ -92,6 +93,9 @@ export default function TravelExplorer() {
             </a>
             <a href="#kham-pha" className="hover:text-amber-300 transition">
               Điểm đến nổi bật
+            </a>
+            <a href="#cong-ty-du-lich" className="hover:text-amber-300 transition">
+              Công ty du lịch
             </a>
             <a href="#thong-tin" className="hover:text-amber-300 transition">
               Về dự án
@@ -360,6 +364,9 @@ export default function TravelExplorer() {
           </div>
         )}
       </section>
+
+      {/* Travel Agencies Section */}
+      <TravelAgenciesSection />
 
       {/* Footer */}
       <footer

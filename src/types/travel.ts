@@ -46,3 +46,26 @@ export interface Review {
   comment: string;
   createdAt: string;
 }
+
+export type TourStyle =
+  | "gia-dinh"
+  | "tiet-kiem"
+  | "cao-cap"
+  | "kham-pha";
+
+export interface TravelAgency {
+  id: string;
+  name: string;
+  shortTag: string;
+  regions: (RegionId | "all")[];
+  regionLabel: string;
+  styles: TourStyle[];
+  rating: number;
+  reviewCount: number;
+  priceRange: string;
+  hotline: string;
+  website: string;
+  description: string;
+  featuredTours: string[];
+  perks: string[];
+}
