@@ -7,7 +7,6 @@ import {
   Search,
   Star,
   ArrowRight,
-  Database,
   Utensils,
   Sparkles,
 } from "lucide-react";
@@ -27,7 +26,6 @@ const REGION_BADGE: Record<RegionId, { label: string; cls: string }> = {
 export default function TravelExplorer() {
   const [destinations, setDestinations] =
     useState<Destination[]>(SEED_DESTINATIONS);
-  const [dataSource, setDataSource] = useState<"firebase" | "local">("local");
   const [selectedRegion, setSelectedRegion] = useState<RegionId | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeDestination, setActiveDestination] =
@@ -38,7 +36,6 @@ export default function TravelExplorer() {
     fetchDestinations().then((res) => {
       if (mounted) {
         setDestinations(res.destinations);
-        setDataSource(res.source);
       }
     });
     return () => {
@@ -379,22 +376,9 @@ export default function TravelExplorer() {
               Việt Nam 3 Miền – Du lịch Bắc · Trung · Nam
             </p>
             <p className="mt-1 text-xs text-stone-400">
-              Xây dựng miễn phí với Next.js, GitHub, Firebase Firestore (Spark)
-              và Vercel App.
+              Cẩm nang khám phá danh thắng, ẩm thực và các công ty du lịch uy
+              tín khắp 3 miền Việt Nam.
             </p>
-          </div>
-
-          <div
-            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
-              dataSource === "firebase"
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                : "border-amber-500/40 bg-amber-500/10 text-amber-200"
-            }`}
-          >
-            <Database className="h-3.5 w-3.5" />
-            {dataSource === "firebase"
-              ? "Đang kết nối Firebase Firestore"
-              : "Chế độ Local (sẵn sàng kết nối Firebase)"}
           </div>
         </div>
       </footer>
